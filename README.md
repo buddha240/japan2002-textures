@@ -5,6 +5,7 @@ A browser game with a 2002 PS2 look: night drives, tuned cars and a small town b
 - `site/` is the whole game. Serve that folder with any static web server and open `index.html`.
 - `GEMINI.md` is the brief for the texture work.
 - `CARS-AND-PEOPLE.md` is the brief for the car and people models.
+- `rounds/` has the next texture rounds, one brief each. Start with `rounds/README.md`.
 - `tools/check-looks.js` opens 16 places in the game, reports errors and saves a picture of each.
 
 All rights reserved, except for the third-party work below. The code is here to be read and worked on for this project; no licence to reuse it is given.

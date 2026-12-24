@@ -26,7 +26,7 @@ export function pickClosed(ids, keep, rand = Math.random) {
 let art;
 const paintArt = () => ({
   // the standing board: the red ring and cross, then 通行止
-  board: canvasTex(512, 224, (c) => {
+  board: canvasTex(512, 224, (c, _tw, _th, _tk = 1) => {
     c.fillStyle = '#f4f2ea';
     c.fillRect(0, 0, 512, 224);
     c.strokeStyle = '#c4211c';
@@ -43,9 +43,36 @@ const paintArt = () => ({
     c.textBaseline = 'middle';
     c.font = '900 92px "Noto Sans JP","Yu Gothic",sans-serif';
     c.fillText('通行止', 348, 116, 300);
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      c.strokeStyle = 'rgba(255,255,255,0.22)';
+      c.lineWidth = 2;
+      c.strokeRect(2, 2, _tw - 4, _th - 4);
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 1.5;
+      c.strokeRect(5, 5, _tw - 10, _th - 10);
+      c.fillStyle = 'rgba(255,255,255,0.35)';
+      for (const [_rx, _ry] of [
+        [10, 10],
+        [_tw - 13, 10],
+        [10, _th - 13],
+        [_tw - 13, _th - 13],
+      ]) {
+        c.fillRect(_rx, _ry, 3, 3);
+      }
+      const _g = c.createLinearGradient(0, 0, 0, _th);
+      _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+      _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, _tw, _th);
+      c.restore();
+    }
   }),
   // the arrow that sends you on: white on red, pointing right, back to the loop
-  arrow: canvasTex(384, 192, (c) => {
+  arrow: canvasTex(384, 192, (c, _tw, _th, _tk = 1) => {
     c.fillStyle = '#b02a20';
     c.fillRect(0, 0, 384, 192);
     c.fillStyle = '#f6f4ee';
@@ -61,9 +88,36 @@ const paintArt = () => ({
     ])
       c.lineTo(x, y);
     c.fill();
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      c.strokeStyle = 'rgba(255,255,255,0.22)';
+      c.lineWidth = 2;
+      c.strokeRect(2, 2, _tw - 4, _th - 4);
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 1.5;
+      c.strokeRect(5, 5, _tw - 10, _th - 10);
+      c.fillStyle = 'rgba(255,255,255,0.35)';
+      for (const [_rx, _ry] of [
+        [10, 10],
+        [_tw - 13, 10],
+        [10, _th - 13],
+        [_tw - 13, _th - 13],
+      ]) {
+        c.fillRect(_rx, _ry, 3, 3);
+      }
+      const _g = c.createLinearGradient(0, 0, 0, _th);
+      _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+      _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, _tw, _th);
+      c.restore();
+    }
   }),
   // the dotted lamp board overhead
-  lamps: canvasTex(640, 128, (c) => {
+  lamps: canvasTex(640, 128, (c, _tw, _th, _tk = 1) => {
     c.fillStyle = '#07070a';
     c.fillRect(0, 0, 640, 128);
     c.textAlign = 'center';
@@ -74,6 +128,33 @@ const paintArt = () => ({
     c.fillStyle = '#07070a';
     for (let x = 0; x < 640; x += 6) c.fillRect(x, 0, 2, 128);
     for (let y = 0; y < 128; y += 6) c.fillRect(0, y, 640, 2);
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      c.strokeStyle = 'rgba(255,255,255,0.22)';
+      c.lineWidth = 2;
+      c.strokeRect(2, 2, _tw - 4, _th - 4);
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 1.5;
+      c.strokeRect(5, 5, _tw - 10, _th - 10);
+      c.fillStyle = 'rgba(255,255,255,0.35)';
+      for (const [_rx, _ry] of [
+        [10, 10],
+        [_tw - 13, 10],
+        [10, _th - 13],
+        [_tw - 13, _th - 13],
+      ]) {
+        c.fillRect(_rx, _ry, 3, 3);
+      }
+      const _g = c.createLinearGradient(0, 0, 0, _th);
+      _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+      _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, _tw, _th);
+      c.restore();
+    }
   }),
 });
 const RED = [0.75, 0.045, 0.015],

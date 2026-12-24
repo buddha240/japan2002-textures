@@ -1225,8 +1225,15 @@ export function dress(t, name, s, b, gl, P, glass, off) {
       for (let i = 0; i < n; i++) {
         const a = (i / n) * 6.2832,
           c = ((i + 1) / n) * 6.2832;
-        s.quad(C(a, q, z0), C(c, q, z0), C(c, q, z1), C(a, q, z1), CHROME);
-        s.quad(C(a, q, z1), C(c, q, z1), C(c, q * 0.84, z1 - 0.004), C(a, q * 0.84, z1 - 0.004), CHROME);
+        s.quad(C(a, q, z0), C(c, q, z0), C(c, q * 1.03, z1 - 0.008), C(a, q * 1.03, z1 - 0.008), CHROME);
+        s.quad(C(a, q * 1.03, z1 - 0.008), C(c, q * 1.03, z1 - 0.008), C(c, q, z1), C(a, q, z1), CHROME);
+        s.quad(
+          C(a, q, z1),
+          C(c, q, z1),
+          C(c, q * 0.84, z1 - 0.004),
+          C(a, q * 0.84, z1 - 0.004),
+          [0.34, 0.35, 0.38, 0.4],
+        );
         s.quad(
           C(a, q * 0.84, z1 - 0.004),
           C(c, q * 0.84, z1 - 0.004),

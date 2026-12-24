@@ -269,7 +269,7 @@ const faceMat = new THREE.ShaderMaterial({
 function face(o, skin, hc, fem) {
   const key = [skin, hc, fem, o.stubble, o.old].join('|');
   if (faces.has(key)) return faces.get(key);
-  const t = canvasTex(768, 256, (c, W, H) => {
+  const t = canvasTex(768, 256, (c, W, H, _tk = 1) => {
     c.fillStyle = css(skin);
     c.fillRect(0, 0, W, H);
     c.lineCap = 'round';
@@ -411,6 +411,17 @@ function face(o, skin, hc, fem) {
         c.fill();
         path([X(-L - 0.001), my - 4, X(0), my + 5, X(L + 0.001), my - 4], 2.6, css(dim(skin, 0.16)));
       }
+      c.restore();
+    }
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      const _g = c.createLinearGradient(0, 0, 0, H);
+      _g.addColorStop(0, 'rgba(255,255,255,0.06)');
+      _g.addColorStop(1, 'rgba(0,0,0,0.1)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, W, H);
       c.restore();
     }
   });
@@ -685,9 +696,9 @@ export function makePerson(o) {
             cap(-0.185, 0.054),
             cap(-0.17, 0.055),
             cap(-0.08, 0.055),
-            cap(-0.02, 0.054),
-            cap(0.008, 0.046),
-            cap(0.02, 0.03),
+            cap(-0.02, 0.053),
+            cap(0.01, 0.043),
+            cap(0.024, 0.025),
           ],
           top,
           14,
@@ -760,29 +771,29 @@ export function makePerson(o) {
       tube(
         f,
         [
-          [-0.3, 0.0125, 0.034, 0.029, -0.003],
-          [-0.28, 0.0145, 0.035, 0.029, -0.002],
-          [-0.255, 0.015, 0.028, 0.025],
-          [-0.225, 0.017, 0.02, 0.02],
+          [-0.3, 0.0115, 0.033, 0.028, -0.003],
+          [-0.278, 0.0138, 0.034, 0.028, -0.002],
+          [-0.254, 0.0145, 0.026, 0.024],
+          [-0.225, 0.016, 0.019, 0.019],
         ],
         skin,
         12,
       );
       [
-        [-0.028, 0.036, 0.0085],
-        [-0.0105, 0.041, 0.009],
-        [0.007, 0.038, 0.0088],
-        [0.0225, 0.029, 0.0075],
+        [-0.027, 0.035, 0.0082],
+        [-0.01, 0.041, 0.0086],
+        [0.007, 0.038, 0.0084],
+        [0.022, 0.029, 0.0072],
       ].forEach(([z, l, q]) => {
-        const k1 = [-e * 0.002, -0.296, z],
-          k2 = [-e * 0.006, -0.296 - l * 0.62, z * 0.98],
-          k3 = [-e * 0.018, -0.296 - l * 1.05, z * 0.94];
-        limb(f, k1, k2, q, q * 0.94, skin, 6);
-        limb(f, k2, k3, q * 0.94, q * 0.7, skin, 6);
-        blob(f, ...k2, q * 0.94, q * 0.94, q * 0.94, skin);
-        blob(f, ...k3, q * 0.7, q * 0.7, q * 0.7, skin);
+        const k1 = [-e * 0.002, -0.295, z],
+          k2 = [-e * 0.006, -0.295 - l * 0.58, z * 0.98],
+          k3 = [-e * 0.017, -0.295 - l * 1.04, z * 0.93];
+        limb(f, k1, k2, q, q * 0.88, skin, 6);
+        limb(f, k2, k3, q * 0.88, q * 0.62, skin, 6);
+        blob(f, ...k2, q * 0.88, q * 0.88, q * 0.88, skin);
+        blob(f, ...k3, q * 0.62, q * 0.62, q * 0.62, skin);
       });
-      limb(f, [-e * 0.004, -0.25, -0.02], [-e * 0.013, -0.284, -0.043], 0.0125, 0.0098, skin, 8);
+      limb(f, [-e * 0.004, -0.252, -0.021], [-e * 0.014, -0.285, -0.044], 0.0118, 0.0086, skin, 8);
       limb(f, [-e * 0.013, -0.284, -0.043], [-e * 0.019, -0.309, -0.047], 0.0098, 0.0072, skin, 8);
       blob(f, -e * 0.019, -0.309, -0.047, 0.0072, 0.0072, 0.0072, skin);
       if (e > 0 && o.can) {

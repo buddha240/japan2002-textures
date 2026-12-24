@@ -753,13 +753,40 @@ export const gear = {
     walls.push([-10, -6.3, 8.05, Z]);
     // flags, a poster or two, arrows on the floor
     const flag = (txt, bg) =>
-      canvasTex(96, 384, (c, W, h) => {
+      canvasTex(96, 384, (c, W, h, _tk = 1) => {
         c.fillStyle = bg;
         c.fillRect(0, 0, W, h);
         c.fillStyle = '#fff';
         c.font = '400 60px "Dela Gothic One","Noto Sans JP",sans-serif';
         c.textAlign = 'center';
         [...txt].forEach((s, i) => c.fillText(s, W / 2, 78 + i * 76));
+
+        if (_tk >= 2) {
+          c.save();
+          c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+          c.strokeStyle = 'rgba(255,255,255,0.22)';
+          c.lineWidth = 2;
+          c.strokeRect(2, 2, W - 4, h - 4);
+          c.strokeStyle = 'rgba(0,0,0,0.28)';
+          c.lineWidth = 1.5;
+          c.strokeRect(5, 5, W - 10, h - 10);
+          c.fillStyle = 'rgba(255,255,255,0.35)';
+          for (const [_rx, _ry] of [
+            [10, 10],
+            [W - 13, 10],
+            [10, h - 13],
+            [W - 13, h - 13],
+          ]) {
+            c.fillRect(_rx, _ry, 3, 3);
+          }
+          const _g = c.createLinearGradient(0, 0, 0, h);
+          _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+          _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+          _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+          c.fillStyle = _g;
+          c.fillRect(0, 0, W, h);
+          c.restore();
+        }
       });
     [
       ['本日特価', '#b3201c', -2.2, 2.4],

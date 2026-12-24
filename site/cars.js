@@ -744,6 +744,19 @@ function wheelGeo(r, w, deep, style = 'five', col = RIMCOL.silver) {
   band([x0 - deep - 0.012, rim * 0.9], [-x0 * 0.4, rim * 0.88], [0.05, 0.05, 0.052, 0.08]);
   s.disc(-x0 * 0.4, 0, 0, rim * 0.88, BLACK, n);
   s.disc(x0 - deep - 0.075, 0, 0, rim * 0.66, [0.2, 0.2, 0.21, 0.3], n);
+  if (style !== 'steel') {
+    // brake caliper tucked behind the spokes at the rear edge of the rotor
+    const calX = x0 - deep - 0.056,
+      calCol = [0.26, 0.05, 0.04, 0.18],
+      rIn = rim * 0.44,
+      rOut = rim * 0.67;
+    for (let i = 0; i < 4; i++) {
+      const u = 0.22 + (i / 4) * 0.72,
+        v = 0.22 + ((i + 1) / 4) * 0.72;
+      s.quad(P(calX, rIn, u), P(calX, rOut, u), P(calX, rOut, v), P(calX, rIn, v), calCol);
+      s.quad(P(calX - 0.022, rOut, u), P(calX, rOut, u), P(calX, rOut, v), P(calX - 0.022, rOut, v), calCol);
+    }
+  }
   const face = x0 - deep - 0.004,
     spoke = (a, r0, r1, w0, w1, x1 = face, hub = face - 0.012, th = 0.03) => {
       const c = Math.cos(a),
@@ -798,9 +811,13 @@ function wheelGeo(r, w, deep, style = 'five', col = RIMCOL.silver) {
     band([face - 0.02, r * 0.21], [face - 0.004, r * 0.19], col, 18);
     hubDisc(r * 0.19, col);
     hubDisc(r * 0.085, TRIM, face + 0.003);
+    hubDisc(r * 0.095, [0.26, 0.26, 0.28, 0.32], face + 0.001);
     for (let i = 0; i < 5; i++) {
-      const a = i * 1.2566 + 0.3;
-      s.disc(face, Math.cos(a) * r * 0.135, Math.sin(a) * r * 0.135, r * 0.018, BLACK, 5);
+      const a = i * 1.2566 + 0.3,
+        ly = Math.cos(a) * r * 0.138,
+        lz = Math.sin(a) * r * 0.138;
+      s.disc(face - 0.001, ly, lz, r * 0.021, BLACK, 6);
+      s.disc(face + 0.002, ly, lz, r * 0.013, [0.36, 0.36, 0.38, 0.38], 6);
     }
   }
   const g = s.geo(0.8);

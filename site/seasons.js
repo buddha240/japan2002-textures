@@ -128,13 +128,31 @@ export function seasonal(G, x, z, pick = season(G.save)) {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(0.9, 0.26),
       signMat(
-        canvasTex(256, 74, (c, w, h) => {
+        canvasTex(256, 74, (c, w, h, _tk = 1) => {
           c.fillStyle = '#f3ece2';
           c.fillRect(0, 0, w, h);
           c.fillStyle = '#8a1a10';
           c.font = '700 46px "Noto Sans JP",sans-serif';
           c.textAlign = 'center';
           c.fillText(pick === 'winter' ? '初詣' : 'かき氷', w / 2, 55);
+
+          if (_tk >= 2) {
+            c.save();
+            c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+            c.strokeStyle = 'rgba(255,255,255,0.18)';
+            c.lineWidth = 1.5;
+            c.strokeRect(1.5, 1.5, w - 3, h - 3);
+            c.strokeStyle = 'rgba(20,16,10,0.18)';
+            c.lineWidth = 1;
+            c.strokeRect(3.5, 3.5, w - 7, h - 7);
+            const _g = c.createLinearGradient(0, 0, 0, h);
+            _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+            _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+            _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+            c.fillStyle = _g;
+            c.fillRect(0, 0, w, h);
+            c.restore();
+          }
         }),
         0.9,
       ),

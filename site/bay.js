@@ -379,7 +379,7 @@ export const bay = {
       { p: [7, 2.4, -24], c: [0.9, 0.8, 0.55], r: 4 },
     );
     sign(
-      canvasTex(512, 256, (c, w, h) => {
+      canvasTex(512, 256, (c, w, h, _tk = 1) => {
         c.fillStyle = '#125a3c';
         c.fillRect(0, 0, w, h);
         c.strokeStyle = '#fff';
@@ -395,6 +395,33 @@ export const bay = {
         c.font = '900 80px sans-serif';
         c.fillText('↑', 430, 110);
         c.fillText('←', 415, 210);
+
+        if (_tk >= 2) {
+          c.save();
+          c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+          c.strokeStyle = 'rgba(255,255,255,0.22)';
+          c.lineWidth = 2;
+          c.strokeRect(2, 2, w - 4, h - 4);
+          c.strokeStyle = 'rgba(0,0,0,0.28)';
+          c.lineWidth = 1.5;
+          c.strokeRect(5, 5, w - 10, h - 10);
+          c.fillStyle = 'rgba(255,255,255,0.35)';
+          for (const [_rx, _ry] of [
+            [10, 10],
+            [w - 13, 10],
+            [10, h - 13],
+            [w - 13, h - 13],
+          ]) {
+            c.fillRect(_rx, _ry, 3, 3);
+          }
+          const _g = c.createLinearGradient(0, 0, 0, h);
+          _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+          _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+          _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+          c.fillStyle = _g;
+          c.fillRect(0, 0, w, h);
+          c.restore();
+        }
       }),
       55,
       5.6,

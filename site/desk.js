@@ -601,7 +601,7 @@ export const desk = {
     );
     w.add(plane);
     pic(
-      canvasTex(300, 420, (a, x, y) => {
+      canvasTex(300, 420, (a, x, y, _tk = 1) => {
         a.fillStyle = '#d8482a';
         a.fillRect(0, 0, x, y);
         a.fillStyle = '#ffd9a0';
@@ -618,6 +618,24 @@ export const desk = {
         a.font = '900 62px "Noto Sans JP", sans-serif';
         a.textAlign = 'center';
         a.fillText('横滑り', x / 2, 400);
+
+        if (_tk >= 2) {
+          a.save();
+          a.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+          a.strokeStyle = 'rgba(255,255,255,0.18)';
+          a.lineWidth = 1.5;
+          a.strokeRect(1.5, 1.5, x - 3, y - 3);
+          a.strokeStyle = 'rgba(20,16,10,0.18)';
+          a.lineWidth = 1;
+          a.strokeRect(3.5, 3.5, x - 7, y - 7);
+          const _g = a.createLinearGradient(0, 0, 0, y);
+          _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+          _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+          _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+          a.fillStyle = _g;
+          a.fillRect(0, 0, x, y);
+          a.restore();
+        }
       }),
       -0.92,
       1.42,
@@ -628,7 +646,7 @@ export const desk = {
       0.02,
     );
     pic(
-      canvasTex(420, 280, (a, x, y) => {
+      canvasTex(420, 280, (a, x, y, _tk = 1) => {
         a.fillStyle = '#e9e2cc';
         a.fillRect(0, 0, x, y);
         a.fillStyle = '#8fb8c8';
@@ -659,6 +677,24 @@ export const desk = {
         a.moveTo(222, 178);
         a.lineTo(262, 44);
         a.stroke();
+
+        if (_tk >= 2) {
+          a.save();
+          a.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+          a.strokeStyle = 'rgba(255,255,255,0.18)';
+          a.lineWidth = 1.5;
+          a.strokeRect(1.5, 1.5, x - 3, y - 3);
+          a.strokeStyle = 'rgba(20,16,10,0.18)';
+          a.lineWidth = 1;
+          a.strokeRect(3.5, 3.5, x - 7, y - 7);
+          const _g = a.createLinearGradient(0, 0, 0, y);
+          _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+          _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+          _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+          a.fillStyle = _g;
+          a.fillRect(0, 0, x, y);
+          a.restore();
+        }
       }),
       0.86,
       1.42,

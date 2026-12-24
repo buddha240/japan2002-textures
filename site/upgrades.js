@@ -50,7 +50,7 @@ export function catalogue(G, bought) {
 }
 
 const poster = (title, line, a, b) =>
-  canvasTex(192, 256, (c, w, h) => {
+  canvasTex(192, 256, (c, w, h, _tk = 1) => {
     const g = c.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, a);
     g.addColorStop(1, b);
@@ -75,6 +75,24 @@ const poster = (title, line, a, b) =>
       c.beginPath();
       c.arc(x, 184, 15, 0, 7);
       c.fill();
+    }
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      c.strokeStyle = 'rgba(255,255,255,0.18)';
+      c.lineWidth = 1.5;
+      c.strokeRect(1.5, 1.5, w - 3, h - 3);
+      c.strokeStyle = 'rgba(20,16,10,0.18)';
+      c.lineWidth = 1;
+      c.strokeRect(3.5, 3.5, w - 7, h - 7);
+      const _g = c.createLinearGradient(0, 0, 0, h);
+      _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+      _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, w, h);
+      c.restore();
     }
   });
 
@@ -184,13 +202,31 @@ export function fitOut(G, q, things, { LX, CAR }) {
     plane(poster('流', 'KOIZUMI SPL.', '#202024', '#7a1408'), 0.6, 0.8, X + 4.96, 1.55, 2.6, -Math.PI / 2);
   }
   if (has(s, 'photos')) {
-    const tex = canvasTex(1024, 512, (c, w, h) => {
+    const tex = canvasTex(1024, 512, (c, w, h, _tk = 1) => {
       c.fillStyle = '#a87c4c';
       c.fillRect(0, 0, w, h);
       c.fillStyle = '#f0ecdf';
       c.font = '700 40px "Noto Sans JP",sans-serif';
       c.textAlign = 'center';
       if (!G.pics?.length) c.fillText('take some pictures', w / 2, h / 2);
+
+      if (_tk >= 2) {
+        c.save();
+        c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+        c.strokeStyle = 'rgba(255,255,255,0.18)';
+        c.lineWidth = 1.5;
+        c.strokeRect(1.5, 1.5, w - 3, h - 3);
+        c.strokeStyle = 'rgba(20,16,10,0.18)';
+        c.lineWidth = 1;
+        c.strokeRect(3.5, 3.5, w - 7, h - 7);
+        const _g = c.createLinearGradient(0, 0, 0, h);
+        _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+        _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+        _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+        c.fillStyle = _g;
+        c.fillRect(0, 0, w, h);
+        c.restore();
+      }
     });
     (G.pics || []).slice(-20).forEach((p, i) => {
       const im = new Image();
@@ -232,7 +268,7 @@ export function fitOut(G, q, things, { LX, CAR }) {
     walls.push([cx - 2.6, cx - 2.0, cz - 2.9, cz - 1.9], [cx + 2.05, cx + 2.65, cz - 3.15, cz - 1.65]);
   }
   if (has(s, 'neon')) {
-    const tex = canvasTex(512, 192, (c, w, h) => {
+    const tex = canvasTex(512, 192, (c, w, h, _tk = 1) => {
       c.fillStyle = '#0a0612';
       c.fillRect(0, 0, w, h);
       c.textAlign = 'center';
@@ -243,6 +279,24 @@ export function fitOut(G, q, things, { LX, CAR }) {
       c.shadowColor = c.fillStyle = '#38e0ff';
       c.font = '700 52px "Noto Sans JP",sans-serif';
       c.fillText('NIGHT CLUB', w / 2, 160);
+
+      if (_tk >= 2) {
+        c.save();
+        c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+        c.strokeStyle = 'rgba(255,255,255,0.18)';
+        c.lineWidth = 1.5;
+        c.strokeRect(1.5, 1.5, w - 3, h - 3);
+        c.strokeStyle = 'rgba(20,16,10,0.18)';
+        c.lineWidth = 1;
+        c.strokeRect(3.5, 3.5, w - 7, h - 7);
+        const _g = c.createLinearGradient(0, 0, 0, h);
+        _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+        _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+        _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+        c.fillStyle = _g;
+        c.fillRect(0, 0, w, h);
+        c.restore();
+      }
     });
     for (const x of [-0.8, 0.8]) q.box(cx + x, 1.1, cz - 3.45, 0.08, 2.2, 0.08, [0.2, 0.2, 0.22]);
     const m = plane(tex, 2.2, 0.82, cx, 2.45, cz - 3.42, 0, 1.8);

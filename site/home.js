@@ -67,7 +67,7 @@ const poster = (v) => {
     z0 = Math.min(...Z),
     z1 = Math.max(...Z),
     k = Math.min(190 / (x1 - x0), 190 / (z1 - z0));
-  return canvasTex(256, 360, (c, w, h) => {
+  return canvasTex(256, 360, (c, w, h, _tk = 1) => {
     c.fillStyle = v.open ? '#1d3a34' : ['#b3401a', '#1f4fa8', '#e8c33a', '#5a2d82'][v.name.length % 4];
     c.fillRect(0, 0, w, h);
     c.fillStyle = '#f3ece2';
@@ -87,6 +87,24 @@ const poster = (v) => {
     c.fillText(v.name.toUpperCase(), w / 2, 306, w - 24);
     c.font = '700 24px "Noto Sans JP",sans-serif';
     c.fillText(v.jp, w / 2, 340, w - 24);
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      c.strokeStyle = 'rgba(255,255,255,0.18)';
+      c.lineWidth = 1.5;
+      c.strokeRect(1.5, 1.5, w - 3, h - 3);
+      c.strokeStyle = 'rgba(20,16,10,0.18)';
+      c.lineWidth = 1;
+      c.strokeRect(3.5, 3.5, w - 7, h - 7);
+      const _g = c.createLinearGradient(0, 0, 0, h);
+      _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+      _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, w, h);
+      c.restore();
+    }
   });
 };
 // your car in the carport, with whoever is sitting in it
@@ -536,7 +554,7 @@ export const home = {
     tv = new THREE.Mesh(
       new THREE.PlaneGeometry(0.52, 0.4),
       signMat(
-        canvasTex(256, 192, (c, w, h) => {
+        canvasTex(256, 192, (c, w, h, _tk = 1) => {
           const g2 = c.createLinearGradient(0, 0, 0, h);
           g2.addColorStop(0, '#2a4c9a');
           g2.addColorStop(1, '#7fb0e0');
@@ -554,6 +572,24 @@ export const home = {
             c.fillStyle = '#fff';
             c.font = '700 20px sans-serif';
             c.fillText(['札幌', '仙台', '東京', '福岡'][i], 38 + i * 60, 158);
+          }
+
+          if (_tk >= 2) {
+            c.save();
+            c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+            c.strokeStyle = 'rgba(255,255,255,0.18)';
+            c.lineWidth = 1.5;
+            c.strokeRect(1.5, 1.5, w - 3, h - 3);
+            c.strokeStyle = 'rgba(20,16,10,0.18)';
+            c.lineWidth = 1;
+            c.strokeRect(3.5, 3.5, w - 7, h - 7);
+            const _g = c.createLinearGradient(0, 0, 0, h);
+            _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+            _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+            _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+            c.fillStyle = _g;
+            c.fillRect(0, 0, w, h);
+            c.restore();
           }
         }),
         1.3,
@@ -706,12 +742,30 @@ export const home = {
     }
     // the last eight pictures you took, on a cork board by the mirror
     if (G.pics?.length) {
-      const tex = canvasTex(1024, 512, (c, w, h) => {
+      const tex = canvasTex(1024, 512, (c, w, h, _tk = 1) => {
           c.fillStyle = '#a87c4c';
           c.fillRect(0, 0, w, h);
           for (let i = 0; i < 1500; i++) {
             c.fillStyle = i % 2 ? '#8f6539' : '#bd9160';
             c.fillRect((i * 97.3) % w, (i * 53.7) % h, 3, 3);
+          }
+
+          if (_tk >= 2) {
+            c.save();
+            c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+            c.strokeStyle = 'rgba(255,255,255,0.18)';
+            c.lineWidth = 1.5;
+            c.strokeRect(1.5, 1.5, w - 3, h - 3);
+            c.strokeStyle = 'rgba(20,16,10,0.18)';
+            c.lineWidth = 1;
+            c.strokeRect(3.5, 3.5, w - 7, h - 7);
+            const _g = c.createLinearGradient(0, 0, 0, h);
+            _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+            _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+            _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+            c.fillStyle = _g;
+            c.fillRect(0, 0, w, h);
+            c.restore();
           }
         }),
         l = G.pics.slice(-8),
@@ -1400,7 +1454,7 @@ function living(q) {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(0.42, 0.16),
       signMat(
-        canvasTex(256, 96, (c, w, h) => {
+        canvasTex(256, 96, (c, w, h, _tk = 1) => {
           c.fillStyle = bg;
           c.fillRect(0, 0, w, h);
           c.fillStyle = '#fff';
@@ -1408,6 +1462,24 @@ function living(q) {
           c.textAlign = 'center';
           c.textBaseline = 'middle';
           c.fillText(text, w / 2, h / 2 + 3);
+
+          if (_tk >= 2) {
+            c.save();
+            c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+            c.strokeStyle = 'rgba(255,255,255,0.18)';
+            c.lineWidth = 1.5;
+            c.strokeRect(1.5, 1.5, w - 3, h - 3);
+            c.strokeStyle = 'rgba(20,16,10,0.18)';
+            c.lineWidth = 1;
+            c.strokeRect(3.5, 3.5, w - 7, h - 7);
+            const _g = c.createLinearGradient(0, 0, 0, h);
+            _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+            _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+            _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+            c.fillStyle = _g;
+            c.fillRect(0, 0, w, h);
+            c.restore();
+          }
         }),
         0.6,
       ),
@@ -1476,7 +1548,7 @@ function living(q) {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(0.76, 0.56),
       signMat(
-        canvasTex(256, 192, (c, w, h) => {
+        canvasTex(256, 192, (c, w, h, _tk = 1) => {
           const g = c.createLinearGradient(0, 0, 0, 100);
           g.addColorStop(0, '#1a1440');
           g.addColorStop(1, '#d0603a');
@@ -1503,6 +1575,24 @@ function living(q) {
           c.font = '900 20px sans-serif';
           c.fillText('LAP 2/3', 10, 24);
           c.fillText('1st', 212, 24);
+
+          if (_tk >= 2) {
+            c.save();
+            c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+            c.strokeStyle = 'rgba(255,255,255,0.18)';
+            c.lineWidth = 1.5;
+            c.strokeRect(1.5, 1.5, w - 3, h - 3);
+            c.strokeStyle = 'rgba(20,16,10,0.18)';
+            c.lineWidth = 1;
+            c.strokeRect(3.5, 3.5, w - 7, h - 7);
+            const _g = c.createLinearGradient(0, 0, 0, h);
+            _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+            _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+            _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+            c.fillStyle = _g;
+            c.fillRect(0, 0, w, h);
+            c.restore();
+          }
         }),
         1.4,
       ),

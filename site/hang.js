@@ -1663,7 +1663,7 @@ const PLACES = {
       const bm = new THREE.Mesh(
         new THREE.PlaneGeometry(3.4, 2.1),
         signMat(
-          canvasTex(680, 420, (c, w, h) => {
+          canvasTex(680, 420, (c, w, h, _tk = 1) => {
             c.fillStyle = '#eef0ec';
             c.fillRect(0, 0, w, h);
             c.strokeStyle = '#222';
@@ -1704,6 +1704,17 @@ const PLACES = {
             c.stroke();
             c.fillStyle = '#b3201c';
             c.fillText('優勝？', 540, 215);
+
+            if (_tk >= 2) {
+              c.save();
+              c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+              const _g = c.createLinearGradient(0, 0, 0, h);
+              _g.addColorStop(0, 'rgba(255,255,255,0.06)');
+              _g.addColorStop(1, 'rgba(0,0,0,0.1)');
+              c.fillStyle = _g;
+              c.fillRect(0, 0, w, h);
+              c.restore();
+            }
           }),
           0.85,
         ),

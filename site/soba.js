@@ -201,7 +201,7 @@ export const soba = {
     ['焼きそば 450', 'チーズロール 380', 'セット 780', 'メロンソーダ 250', '大盛り +100', 'ビール 500'].forEach(
       (s, i) =>
         sign(
-          canvasTex(96, 420, (c, w, h) => {
+          canvasTex(96, 420, (c, w, h, _tk = 1) => {
             c.fillStyle = i === 1 ? '#ffe14d' : '#f7f0dc';
             c.fillRect(0, 0, w, h);
             c.strokeStyle = '#b3201c';
@@ -216,6 +216,24 @@ export const soba = {
             c.fillStyle = '#b3201c';
             c.font = `900 30px ${JP}`;
             c.fillText(s.split(' ')[1], w / 2, h - 22);
+
+            if (_tk >= 2) {
+              c.save();
+              c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+              c.strokeStyle = 'rgba(255,255,255,0.18)';
+              c.lineWidth = 1.5;
+              c.strokeRect(1.5, 1.5, w - 3, h - 3);
+              c.strokeStyle = 'rgba(20,16,10,0.18)';
+              c.lineWidth = 1;
+              c.strokeRect(3.5, 3.5, w - 7, h - 7);
+              const _g = c.createLinearGradient(0, 0, 0, h);
+              _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+              _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+              _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+              c.fillStyle = _g;
+              c.fillRect(0, 0, w, h);
+              c.restore();
+            }
           }),
           HX - 0.02,
           1.75,

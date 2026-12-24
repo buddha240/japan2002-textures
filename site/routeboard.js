@@ -13,7 +13,7 @@ const JAMS = [
   ['#ffb11a', '#ffb11a'],
 ];
 export function routeBoard(places, seed, way = 1, state = { busy: 0, shut: [] }) {
-  return canvasTex(640, 640, (c) => {
+  return canvasTex(640, 640, (c, _tw, _th, _tk = 1) => {
     const R = rng(seed),
       X = 320,
       Y = 300,
@@ -119,5 +119,32 @@ export function routeBoard(places, seed, way = 1, state = { busy: 0, shut: [] })
     c.lineTo(445, 590);
     c.lineTo(425, 590);
     c.fill();
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      c.strokeStyle = 'rgba(255,255,255,0.22)';
+      c.lineWidth = 2;
+      c.strokeRect(2, 2, _tw - 4, _th - 4);
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 1.5;
+      c.strokeRect(5, 5, _tw - 10, _th - 10);
+      c.fillStyle = 'rgba(255,255,255,0.35)';
+      for (const [_rx, _ry] of [
+        [10, 10],
+        [_tw - 13, 10],
+        [10, _th - 13],
+        [_tw - 13, _th - 13],
+      ]) {
+        c.fillRect(_rx, _ry, 3, 3);
+      }
+      const _g = c.createLinearGradient(0, 0, 0, _th);
+      _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+      _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, _tw, _th);
+      c.restore();
+    }
   });
 }

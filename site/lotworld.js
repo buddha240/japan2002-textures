@@ -12,7 +12,7 @@ export const STORE = { x0: -9, x1: 9, z0: -25, z1: -15, door: [-2.2, 0.2] },
   PUMP = [-7, 33];
 
 const moonTex = () =>
-  canvasTex(1440, 104, (c, w, h) => {
+  canvasTex(1440, 104, (c, w, h, _tk = 1) => {
     c.fillStyle = '#4a1d7a';
     c.fillRect(0, 0, w, h);
     c.fillStyle = '#ffd23c';
@@ -34,15 +34,69 @@ const moonTex = () =>
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillText('Moonmart', w * 0.5 + 20, h * 0.41);
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      c.strokeStyle = 'rgba(255,255,255,0.22)';
+      c.lineWidth = 2;
+      c.strokeRect(2, 2, w - 4, h - 4);
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 1.5;
+      c.strokeRect(5, 5, w - 10, h - 10);
+      c.fillStyle = 'rgba(255,255,255,0.35)';
+      for (const [_rx, _ry] of [
+        [10, 10],
+        [w - 13, 10],
+        [10, h - 13],
+        [w - 13, h - 13],
+      ]) {
+        c.fillRect(_rx, _ry, 3, 3);
+      }
+      const _g = c.createLinearGradient(0, 0, 0, h);
+      _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+      _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, w, h);
+      c.restore();
+    }
   });
 const paperTex = (f, w = 256, h = 340) =>
-  canvasTex(w, h, (c) => {
+  canvasTex(w, h, (c, _tw, _th, _tk = 1) => {
     c.fillStyle = '#efe9d8';
     c.fillRect(0, 0, w, h);
     f(c, w, h);
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      c.strokeStyle = 'rgba(255,255,255,0.22)';
+      c.lineWidth = 2;
+      c.strokeRect(2, 2, _tw - 4, _th - 4);
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 1.5;
+      c.strokeRect(5, 5, _tw - 10, _th - 10);
+      c.fillStyle = 'rgba(255,255,255,0.35)';
+      for (const [_rx, _ry] of [
+        [10, 10],
+        [_tw - 13, 10],
+        [10, _th - 13],
+        [_tw - 13, _th - 13],
+      ]) {
+        c.fillRect(_rx, _ry, 3, 3);
+      }
+      const _g = c.createLinearGradient(0, 0, 0, _th);
+      _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+      _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, _tw, _th);
+      c.restore();
+    }
   });
 const fridgeTex = () =>
-  canvasTex(512, 256, (c, w, h) => {
+  canvasTex(512, 256, (c, w, h, _tk = 1) => {
     c.fillStyle = '#dff1f5';
     c.fillRect(0, 0, w, h);
     const p = ['#d8362f', '#2d62c8', '#f0b429', '#2f9a57', '#ffffff', '#7a4a24', '#e56b1f', '#8fd0e8'];
@@ -58,9 +112,36 @@ const fridgeTex = () =>
     }
     c.fillStyle = '#4b555a';
     for (let i = 0; i <= 4; i++) c.fillRect(i * 128 - 3, 0, 6, h);
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      c.strokeStyle = 'rgba(255,255,255,0.22)';
+      c.lineWidth = 2;
+      c.strokeRect(2, 2, w - 4, h - 4);
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 1.5;
+      c.strokeRect(5, 5, w - 10, h - 10);
+      c.fillStyle = 'rgba(255,255,255,0.35)';
+      for (const [_rx, _ry] of [
+        [10, 10],
+        [w - 13, 10],
+        [10, h - 13],
+        [w - 13, h - 13],
+      ]) {
+        c.fillRect(_rx, _ry, 3, 3);
+      }
+      const _g = c.createLinearGradient(0, 0, 0, h);
+      _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+      _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, w, h);
+      c.restore();
+    }
   });
 const magTex = () =>
-  canvasTex(512, 128, (c, w, h) => {
+  canvasTex(512, 128, (c, w, h, _tk = 1) => {
     const p = ['#c8242c', '#1d3f9a', '#f2c230', '#efefef', '#1b8a55', '#e2609a', '#222'];
     c.fillStyle = '#26221f';
     c.fillRect(0, 0, w, h);
@@ -75,6 +156,33 @@ const magTex = () =>
         c.fillStyle = '#ffffffaa';
         c.fillRect(x + 6, y + 22, 22, 14);
       }
+
+    if (_tk >= 2) {
+      c.save();
+      c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+      c.strokeStyle = 'rgba(255,255,255,0.22)';
+      c.lineWidth = 2;
+      c.strokeRect(2, 2, w - 4, h - 4);
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 1.5;
+      c.strokeRect(5, 5, w - 10, h - 10);
+      c.fillStyle = 'rgba(255,255,255,0.35)';
+      for (const [_rx, _ry] of [
+        [10, 10],
+        [w - 13, 10],
+        [10, h - 13],
+        [w - 13, h - 13],
+      ]) {
+        c.fillRect(_rx, _ry, 3, 3);
+      }
+      const _g = c.createLinearGradient(0, 0, 0, h);
+      _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+      _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+      _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+      c.fillStyle = _g;
+      c.fillRect(0, 0, w, h);
+      c.restore();
+    }
   });
 
 export function buildLot(w) {
@@ -257,7 +365,7 @@ export function buildLot(w) {
     b.box(8.3, 0.7 + (i % 4) * 0.5, -22.2 + Math.floor(i / 4) * 0.85, 0.1, 0.24, 0.5, goods[i % 6], 0.12);
   b.box(4.0, 0.9, -15.9, 1.3, 1.8, 0.6, [0.42, 0.06, 0.05]);
   {
-    const c = canvasTex(256, 330, (c, q, h) => {
+    const c = canvasTex(256, 330, (c, q, h, _tk = 1) => {
       c.fillStyle = '#c4211d';
       c.fillRect(0, 0, q, h);
       c.fillStyle = '#fff';
@@ -273,6 +381,33 @@ export function buildLot(w) {
           c.fillStyle = '#ffffff99';
           c.fillRect(21 + i * 25, 86 + y * 84, 3, 48);
         }
+      }
+
+      if (_tk >= 2) {
+        c.save();
+        c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 2;
+        c.strokeRect(2, 2, q - 4, h - 4);
+        c.strokeStyle = 'rgba(0,0,0,0.28)';
+        c.lineWidth = 1.5;
+        c.strokeRect(5, 5, q - 10, h - 10);
+        c.fillStyle = 'rgba(255,255,255,0.35)';
+        for (const [_rx, _ry] of [
+          [10, 10],
+          [q - 13, 10],
+          [10, h - 13],
+          [q - 13, h - 13],
+        ]) {
+          c.fillRect(_rx, _ry, 3, 3);
+        }
+        const _g = c.createLinearGradient(0, 0, 0, h);
+        _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+        _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+        _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+        c.fillStyle = _g;
+        c.fillRect(0, 0, q, h);
+        c.restore();
       }
     });
     sign(c, 4.0, 0.95, -16.22, 1.26, 1.66, Math.PI, 1.6);
@@ -606,7 +741,7 @@ export function buildLot(w) {
   for (const y of [0.35, 1.05, 1.75]) b.box(17.4, y, 46.35, 7.4, 0.05, 0.9, steel);
   for (const x of [13.8, 17.4, 21.0]) b.box(x, 1.1, 45.95, 0.06, 2.2, 0.06, steel);
   sign(
-    canvasTex(512, 96, (c, q, h) => {
+    canvasTex(512, 96, (c, q, h, _tk = 1) => {
       c.fillStyle = '#e8c33a';
       c.fillRect(0, 0, q, h);
       c.fillStyle = '#1d1b20';
@@ -614,6 +749,33 @@ export function buildLot(w) {
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.fillText('中古パーツ  USED', q / 2, h / 2 + 3);
+
+      if (_tk >= 2) {
+        c.save();
+        c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 2;
+        c.strokeRect(2, 2, q - 4, h - 4);
+        c.strokeStyle = 'rgba(0,0,0,0.28)';
+        c.lineWidth = 1.5;
+        c.strokeRect(5, 5, q - 10, h - 10);
+        c.fillStyle = 'rgba(255,255,255,0.35)';
+        for (const [_rx, _ry] of [
+          [10, 10],
+          [q - 13, 10],
+          [10, h - 13],
+          [q - 13, h - 13],
+        ]) {
+          c.fillRect(_rx, _ry, 3, 3);
+        }
+        const _g = c.createLinearGradient(0, 0, 0, h);
+        _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+        _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+        _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+        c.fillStyle = _g;
+        c.fillRect(0, 0, q, h);
+        c.restore();
+      }
     }),
     17.4,
     2.62,
@@ -677,7 +839,7 @@ export function buildLot(w) {
   light(px + 1.6, 3.9, pz, [2.6, 2.3, 1.9], 4.8, 0);
   light(px - 1.6, 3.9, pz, [2.2, 2.0, 1.7], 4.8, 0);
   sign(
-    canvasTex(512, 64, (c, q, h) => {
+    canvasTex(512, 64, (c, q, h, _tk = 1) => {
       c.fillStyle = '#b3201c';
       c.fillRect(0, 0, q, h);
       c.fillStyle = '#fff';
@@ -685,6 +847,33 @@ export function buildLot(w) {
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.fillText('レギュラー  101', q / 2, h / 2 + 2);
+
+      if (_tk >= 2) {
+        c.save();
+        c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 2;
+        c.strokeRect(2, 2, q - 4, h - 4);
+        c.strokeStyle = 'rgba(0,0,0,0.28)';
+        c.lineWidth = 1.5;
+        c.strokeRect(5, 5, q - 10, h - 10);
+        c.fillStyle = 'rgba(255,255,255,0.35)';
+        for (const [_rx, _ry] of [
+          [10, 10],
+          [q - 13, 10],
+          [10, h - 13],
+          [q - 13, h - 13],
+        ]) {
+          c.fillRect(_rx, _ry, 3, 3);
+        }
+        const _g = c.createLinearGradient(0, 0, 0, h);
+        _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+        _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+        _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+        c.fillStyle = _g;
+        c.fillRect(0, 0, q, h);
+        c.restore();
+      }
     }),
     px,
     4.5,

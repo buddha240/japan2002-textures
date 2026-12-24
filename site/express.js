@@ -332,7 +332,7 @@ export const express = {
     // the usual blue direction board: the road ahead, and the road off to the left
     const boards = {},
       turnBoard = (e) =>
-        canvasTex(510, 345, (c) => {
+        canvasTex(510, 345, (c, _tw, _th, _tk = 1) => {
           c.fillStyle = '#1b4f9c';
           c.fillRect(0, 0, 510, 345);
           c.strokeStyle = c.fillStyle = '#f4f8ff';
@@ -365,6 +365,33 @@ export const express = {
           c.fillText(e.jp || '休憩所', 134, 200, 230);
           c.font = `700 27px ${JP}`;
           c.fillText(e.jp ? e.en : 'Rest area', 134, 246, 230);
+
+          if (_tk >= 2) {
+            c.save();
+            c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+            c.strokeStyle = 'rgba(255,255,255,0.22)';
+            c.lineWidth = 2;
+            c.strokeRect(2, 2, _tw - 4, _th - 4);
+            c.strokeStyle = 'rgba(0,0,0,0.28)';
+            c.lineWidth = 1.5;
+            c.strokeRect(5, 5, _tw - 10, _th - 10);
+            c.fillStyle = 'rgba(255,255,255,0.35)';
+            for (const [_rx, _ry] of [
+              [10, 10],
+              [_tw - 13, 10],
+              [10, _th - 13],
+              [_tw - 13, _th - 13],
+            ]) {
+              c.fillRect(_rx, _ry, 3, 3);
+            }
+            const _g = c.createLinearGradient(0, 0, 0, _th);
+            _g.addColorStop(0, 'rgba(255,255,255,0.07)');
+            _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+            _g.addColorStop(1, 'rgba(0,0,0,0.14)');
+            c.fillStyle = _g;
+            c.fillRect(0, 0, _tw, _th);
+            c.restore();
+          }
         });
     for (const way of [1, -1]) {
       setFrame(way);

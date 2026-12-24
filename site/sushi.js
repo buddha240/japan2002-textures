@@ -253,7 +253,7 @@ export function priceCard(W, x, y, z) {
   const m = new THREE.Mesh(
     new THREE.PlaneGeometry(2.6, 0.65),
     new THREE.MeshBasicMaterial({
-      map: canvasTex(512, 128, (c) => {
+      map: canvasTex(512, 128, (c, _tw, _th, _tk = 1) => {
         c.fillStyle = '#f1ead8';
         c.fillRect(0, 0, 512, 128);
         c.textAlign = 'center';
@@ -266,6 +266,24 @@ export function priceCard(W, x, y, z) {
           c.font = 'bold 32px sans-serif';
           c.fillText(['¥120', '¥180', '¥250', '¥400'][i], 64 + i * 128, 112);
         });
+
+        if (_tk >= 2) {
+          c.save();
+          c.globalCompositeOperation = 'source-atop'; // never paint where the picture is see-through
+          c.strokeStyle = 'rgba(255,255,255,0.18)';
+          c.lineWidth = 1.5;
+          c.strokeRect(1.5, 1.5, _tw - 3, _th - 3);
+          c.strokeStyle = 'rgba(20,16,10,0.18)';
+          c.lineWidth = 1;
+          c.strokeRect(3.5, 3.5, _tw - 7, _th - 7);
+          const _g = c.createLinearGradient(0, 0, 0, _th);
+          _g.addColorStop(0, 'rgba(255,250,238,0.08)');
+          _g.addColorStop(0.5, 'rgba(0,0,0,0)');
+          _g.addColorStop(1, 'rgba(30,22,12,0.12)');
+          c.fillStyle = _g;
+          c.fillRect(0, 0, _tw, _th);
+          c.restore();
+        }
       }),
     }),
   );
