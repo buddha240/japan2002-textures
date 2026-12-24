@@ -254,6 +254,18 @@ function cabin(G) {
   const dial = (cx, val, max, step, red) => {
     x.save();
     x.translate(cx, 66);
+    if (uni.uFine.value > 0.5) {
+      const bg = x.createRadialGradient(0, -10, 6, 0, 0, 58);
+      bg.addColorStop(0, 'rgba(28,52,40,0.45)');
+      bg.addColorStop(1, 'rgba(4,8,6,0.2)');
+      x.fillStyle = bg;
+      x.beginPath();
+      x.arc(0, 0, 58, 0, 7);
+      x.fill();
+      x.strokeStyle = 'rgba(180,210,195,0.24)';
+      x.lineWidth = 1.5;
+      x.stroke();
+    }
     x.lineCap = 'round';
     for (let i = 0; i <= max; i += step) {
       const a = Math.PI * (0.78 + (1.44 * i) / max);

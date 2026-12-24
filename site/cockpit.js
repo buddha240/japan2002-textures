@@ -314,8 +314,8 @@ function make() {
         x.arc(0, 0, 88, 0, 7);
         x.stroke();
         const gl = x.createLinearGradient(-70, -85, 30, 20);
-        gl.addColorStop(0, 'rgba(255,255,255,0.14)');
-        gl.addColorStop(0.5, 'rgba(255,255,255,0)');
+        gl.addColorStop(0, 'rgba(255,255,255,0.12)');
+        gl.addColorStop(0.55, 'rgba(255,255,255,0)');
         x.fillStyle = gl;
         x.beginPath();
         x.arc(0, 0, 86, Math.PI * 1.05, Math.PI * 1.85);

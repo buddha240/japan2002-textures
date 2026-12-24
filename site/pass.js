@@ -1,6 +1,6 @@
 // The passes: hairpins, sweepers and short straights up a mountain, with rails, walls and curve mirrors.
 // Each mountain has its own look: cedars, a river gorge, a reservoir, hot spring country, old forest, a hill village.
-import { THREE } from './common.js';
+import { THREE, canvasTex, rng } from './common.js';
 import { fir, leaves } from './green.js';
 
 // [metres, how far the heading turns over them]; right is positive
@@ -153,16 +153,33 @@ function cedar(q, p, y, tall, r) {
 let mirrorGeo, rimGeo, faceMat, rimMat, steamMat;
 function steam() {
   if (steamMat) return steamMat;
-  const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const x = c.getContext('2d'),
-    g = x.createRadialGradient(32, 32, 2, 32, 32, 30);
-  g.addColorStop(0, '#ffffffcc');
-  g.addColorStop(1, '#ffffff00');
-  x.fillStyle = g;
-  x.fillRect(0, 0, 64, 64);
+  const tex = canvasTex(64, 64, (x, cw, ch, k = 1) => {
+    const g = x.createRadialGradient(32, 32, 2, 32, 32, 30);
+    g.addColorStop(0, '#ffffffcc');
+    g.addColorStop(1, '#ffffff00');
+    x.fillStyle = g;
+    x.fillRect(0, 0, cw, ch);
+    if (k >= 2) {
+      const r = rng(83);
+      x.save();
+      x.globalCompositeOperation = 'source-atop';
+      for (let i = 0; i < 12; i++) {
+        const px = 14 + r() * 36,
+          py = 14 + r() * 36,
+          rad = 7 + r() * 11;
+        const p = x.createRadialGradient(px, py, 1, px, py, rad);
+        p.addColorStop(0, i % 3 ? 'rgba(255,255,255,0.24)' : 'rgba(180,196,208,0.18)');
+        p.addColorStop(1, 'rgba(255,255,255,0)');
+        x.fillStyle = p;
+        x.beginPath();
+        x.arc(px, py, rad, 0, 7);
+        x.fill();
+      }
+      x.restore();
+    }
+  });
   return (steamMat = new THREE.SpriteMaterial({
-    map: new THREE.CanvasTexture(c),
+    map: tex,
     opacity: 0.3,
     depthWrite: false,
     color: '#dfe6ea',

@@ -81,6 +81,19 @@ function sheet(w, h) {
     g.fillStyle = `rgba(${r() < 0.5 ? '70,50,20' : '255,250,225'},${r() * 0.05})`;
     g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2);
   }
+  if (uni.uFine.value > 0.5) {
+    // subtle folded road-map creases
+    for (const fx of [w * 0.33, w * 0.67]) {
+      g.fillStyle = 'rgba(65,48,24,0.09)';
+      g.fillRect(fx, 0, 2, h);
+      g.fillStyle = 'rgba(255,250,232,0.12)';
+      g.fillRect(fx + 2, 0, 1.5, h);
+    }
+    g.fillStyle = 'rgba(65,48,24,0.08)';
+    g.fillRect(0, h * 0.5, w, 2);
+    g.fillStyle = 'rgba(255,250,232,0.11)';
+    g.fillRect(0, h * 0.5 + 2, w, 1.5);
+  }
   for (let i = 0; i < 5; i++) {
     const x = r() * w,
       y = r() * h,

@@ -1,3 +1,4 @@
+import { uni } from './common.js';
 // A folded paper map in the glovebox. It starts nearly blank and you draw it by driving: nothing to finish, nothing counted
 import { makeRoad } from './trip.js';
 import { ROUTES, routeLen, routeSpec } from './routes.js';
@@ -657,4 +658,16 @@ export function drawMap(cv, S) {
     );
   }
   if (!Object.keys(M).length) text('Nothing on it yet. Go for a drive.', CX, CY, 28);
+  if (uni.uFine.value > 0.5) {
+    c.save();
+    for (const fx of [W * 0.33, W * 0.67]) {
+      c.fillStyle = 'rgba(60,44,22,0.07)';
+      c.fillRect(fx, 0, 2, H);
+      c.fillStyle = 'rgba(255,250,236,0.10)';
+      c.fillRect(fx + 2, 0, 2, H);
+    }
+    c.fillStyle = 'rgba(60,44,22,0.06)';
+    c.fillRect(0, H * 0.5, W, 2);
+    c.restore();
+  }
 }

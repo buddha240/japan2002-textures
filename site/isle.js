@@ -1,6 +1,6 @@
 // The rest of Kazami Island: the hill road to the lighthouse, the beach, the little harbour, the house you can
 // stay at, the sea bath, the ramen stall and the old garage. Stop by something and use it; use again to get back in.
-import { THREE, uni, Batch, litMat } from './common.js';
+import { THREE, uni, Batch, litMat, canvasTex, rng } from './common.js';
 import { sign, lampPost, ground, tires, toolbox, jack, crate, table } from './props.js';
 
 export const SIZE = [95, 70];
@@ -253,6 +253,8 @@ function lot(k) {
     q.tri([x - 0.14, 0, z], [x + 0.14, 0, z], [x + k.r() * 0.2 - 0.1, 0.2 + k.r() * 0.35, z], [0.06, 0.11, 0.045]);
   }
 }
+const puffs = new Map(); // one painting per colour: every painted picture is kept for repainting
+
 export function build(k) {
   lot(k);
   hill(k);
@@ -280,16 +282,36 @@ export function build(k) {
   k.man(11, 44, 51.6, 0, 'crossed', null);
   // flames that lick about, and steam off the bath
   const soft = (col, add) => {
-      const c = document.createElement('canvas');
-      c.width = c.height = 64;
-      const g = c.getContext('2d'),
-        f = g.createRadialGradient(32, 32, 2, 32, 32, 31);
-      f.addColorStop(0, col);
-      f.addColorStop(1, '#00000000');
-      g.fillStyle = f;
-      g.fillRect(0, 0, 64, 64);
+      let tex = puffs.get(col);
+      if (!tex)
+        tex = canvasTex(64, 64, (g, cw, ch, k = 1) => {
+          const f = g.createRadialGradient(32, 32, 2, 32, 32, 31);
+          f.addColorStop(0, col);
+          f.addColorStop(1, '#00000000');
+          g.fillStyle = f;
+          g.fillRect(0, 0, cw, ch);
+          if (k >= 2) {
+            const r = rng(add ? 41 : 97);
+            g.save();
+            g.globalCompositeOperation = 'source-atop';
+            for (let i = 0; i < 10; i++) {
+              const px = 14 + r() * 36,
+                py = 14 + r() * 36,
+                rad = 7 + r() * 10;
+              const p = g.createRadialGradient(px, py, 1, px, py, rad);
+              p.addColorStop(0, add ? 'rgba(255,230,150,0.22)' : 'rgba(255,255,255,0.20)');
+              p.addColorStop(1, 'rgba(0,0,0,0)');
+              g.fillStyle = p;
+              g.beginPath();
+              g.arc(px, py, rad, 0, 7);
+              g.fill();
+            }
+            g.restore();
+          }
+        });
+      puffs.set(col, tex);
       return new THREE.SpriteMaterial({
-        map: new THREE.CanvasTexture(c),
+        map: tex,
         transparent: true,
         depthWrite: false,
         blending: add ? THREE.AdditiveBlending : THREE.NormalBlending,

@@ -1,3 +1,4 @@
+import { uni } from './common.js';
 // Game City's two machines that aren't the drift cabinet: a claw you steer and a corner of gashapon.
 // Nothing is timed. A turn is a coin; walk away whenever you like.
 import { PURI_COST, BACK_NAMES, newShot, sheet, sticker } from './purikura.js';
@@ -539,6 +540,10 @@ export const arcade = {
     }
     lines.forEach((l, i) => text(l, W / 2, (lines.length > 1 ? 215 : 222) + i * 14, '#fff', 11));
     text(`¥${G.save.cash.toLocaleString('en-US')}`, W - 14, 16, '#9fffb0', 11, 'right');
+    if (uni.uFine.value > 0.5) {
+      x.fillStyle = 'rgba(0,0,0,0.08)';
+      for (let sy = 0; sy < H; sy += 3) x.fillRect(0, sy, W, 1);
+    }
   },
   close() {
     if (!this.open) return;

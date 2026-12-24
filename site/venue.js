@@ -101,7 +101,7 @@ export function skyFor(K) {
           LAMPS +
           `varying vec3 vD; uniform vec3 uLo, uHi; uniform float uCl; float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); } float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.0), f.x), f.y); }
       void main(){ vec3 d = normalize(vD); float y = max(d.y, 0.0); vec3 c = mix(uLo, uHi, pow(smoothstep(0.0, 0.75, y), 0.55)); float s = max(dot(d, uSD), 0.0); vec3 g = uSC / (max(uSC.r, 0.4)); c += g * (pow(s, 6.0) * 0.16 + pow(s, 60.0) * 0.35) * step(0.05, uSC.r);
-        vec2 q = d.xz / (y + 0.16) * 0.9 + uTime * 0.004; float n = ns(q) * 0.55 + ns(q * 2.3) * 0.30 + ns(q * 5.1) * 0.15, cl = smoothstep(1.0 - uCl, 1.35 - uCl, n) * smoothstep(0.0, 0.10, y); vec3 lit = uAmb * 1.25 + uSC * (0.30 + 0.25 * pow(s, 3.0)); c = mix(c, lit * (0.70 + 0.45 * n), cl * 0.85);
+        vec2 q = d.xz / (y + 0.16) * 0.9 + uTime * 0.004; float n = ns(q) * 0.55 + ns(q * 2.3) * 0.30 + ns(q * 5.1) * 0.15 + step(0.5, uFine) * (ns(q * 11.4 - uTime * 0.006) - 0.5) * 0.12, cl = smoothstep(1.0 - uCl, 1.35 - uCl, n) * smoothstep(0.0, 0.10, y); vec3 lit = uAmb * 1.25 + uSC * (0.30 + 0.25 * pow(s, 3.0)); c = mix(c, lit * (0.70 + 0.45 * n), cl * 0.85);
         c += uSC * 5.0 * smoothstep(0.9990, 0.9994, s) * (1.0 - cl) * smoothstep(0.3, 0.8, uSC.r); gl_FragColor = vec4(mix(uFog, c, smoothstep(-0.01, 0.07, d.y)), 1.0); }`,
       }),
     );
@@ -841,7 +841,7 @@ export function buildVenue(id, V, build) {
           'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }', // a sea of cloud, and the road climbs out of it
         fragmentShader:
           LAMPS +
-          `varying vec3 vW; float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); } float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.0), f.x), f.y); } void main(){ vec2 q = vW.xz * 0.012 + uTime * 0.012; float n = ns(q) * 0.6 + ns(q * 2.7) * 0.28 + ns(q * 7.0) * 0.12; float d = distance(cameraPosition, vW); vec3 c = uAmb * 1.5 + uSC * (0.10 + 0.55 * n * n); gl_FragColor = vec4(mix(c, uFog, smoothstep(300.0, 1500.0, d)), smoothstep(0.18, 0.55, n + d * 0.0016) * 0.96 * smoothstep(0.0, 12.0, abs(cameraPosition.y - vW.y))); }`,
+          `varying vec3 vW; float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); } float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.0), f.x), f.y); } void main(){ vec2 q = vW.xz * 0.012 + uTime * 0.012; float n = ns(q) * 0.6 + ns(q * 2.7) * 0.28 + ns(q * 7.0) * 0.12 + step(0.5, uFine) * (ns(q * 15.0 + uTime * 0.025) - 0.5) * 0.12; float d = distance(cameraPosition, vW); vec3 c = uAmb * 1.5 + uSC * (0.10 + 0.55 * n * n); gl_FragColor = vec4(mix(c, uFog, smoothstep(300.0, 1500.0, d)), smoothstep(0.18, 0.55, n + d * 0.0016) * 0.96 * smoothstep(0.0, 12.0, abs(cameraPosition.y - vW.y))); }`,
       }),
     );
     m.position.set((box[0] + box[1]) / 2, 34, (box[2] + box[3]) / 2);

@@ -1,3 +1,4 @@
+import { uni } from './common.js';
 // Two dials in the lower left corner, like the ones behind a wheel in 2002: chrome rims, white figures
 // on black, orange needles, and a small amber window for the speed and the gear.
 const $ = (id) => document.getElementById(id),
@@ -38,6 +39,20 @@ function face(x, d) {
   black.addColorStop(0, '#24222a');
   black.addColorStop(1, '#0b0a0e');
   ring(x, R - 3.5, black);
+  if (uni.uFine.value > 0.5) {
+    x.strokeStyle = 'rgba(255,255,255,0.16)';
+    x.lineWidth = 0.8;
+    x.beginPath();
+    x.arc(0, 0, R - 3.6, 0, 7);
+    x.stroke();
+    const gl = x.createLinearGradient(-R, -R, R * 0.4, R * 0.2);
+    gl.addColorStop(0, 'rgba(255,255,255,0.10)');
+    gl.addColorStop(0.55, 'rgba(255,255,255,0)');
+    x.fillStyle = gl;
+    x.beginPath();
+    x.arc(0, 0, R - 4, Math.PI * 1.05, Math.PI * 1.88);
+    x.fill();
+  }
   if (d.red) {
     x.strokeStyle = '#d5261c';
     x.lineWidth = 4;
