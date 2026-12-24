@@ -1,5 +1,5 @@
 // The lake off the loop: once round, water on your right, land on your left. No clock on it and nowhere you have to be
-import { THREE } from './common.js';
+import { THREE, canvasTex, rng } from './common.js';
 import { fir, leaves } from './green.js';
 import { house, lantern } from './pass.js';
 
@@ -100,16 +100,38 @@ export function reeds(q, x, y, z, r) {
 let mistMat;
 export function mist(x, y, z, w) {
   if (!mistMat) {
-    const c = document.createElement('canvas');
-    c.width = c.height = 64;
-    const g = c.getContext('2d'),
-      f = g.createRadialGradient(32, 32, 2, 32, 32, 31);
-    f.addColorStop(0, '#ffffffaa');
-    f.addColorStop(1, '#ffffff00');
-    g.fillStyle = f;
-    g.fillRect(0, 0, 64, 64);
+    const tex = canvasTex(64, 64, (g, cw, ch, k = 1) => {
+      const f = g.createRadialGradient(32, 32, 2, 32, 32, 31);
+      f.addColorStop(0, '#ffffffaa');
+      f.addColorStop(1, '#ffffff00');
+      g.fillStyle = f;
+      g.fillRect(0, 0, cw, ch);
+      if (k >= 2) {
+        const r = rng(71);
+        g.save();
+        g.globalCompositeOperation = 'source-atop';
+        for (let i = 0; i < 14; i++) {
+          const px = 12 + r() * 40,
+            py = 18 + r() * 28,
+            rx = 10 + r() * 14,
+            ry = 2.5 + r() * 4;
+          const p = g.createRadialGradient(px, py, 1, px, py, rx);
+          p.addColorStop(0, i % 3 ? 'rgba(255,255,255,0.22)' : 'rgba(180,200,220,0.16)');
+          p.addColorStop(1, 'rgba(255,255,255,0)');
+          g.save();
+          g.translate(px, py);
+          g.scale(1, ry / rx);
+          g.fillStyle = p;
+          g.beginPath();
+          g.arc(0, 0, rx, 0, 7);
+          g.fill();
+          g.restore();
+        }
+        g.restore();
+      }
+    });
     mistMat = new THREE.SpriteMaterial({
-      map: new THREE.CanvasTexture(c),
+      map: tex,
       opacity: 0.13,
       depthWrite: false,
       color: '#aebccb',

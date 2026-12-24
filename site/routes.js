@@ -1,5 +1,5 @@
 // The long drives to the tracks. Each one is the same road every time, so you can learn it. Every name is made up.
-import { THREE, Batch, litMat } from './common.js';
+import { THREE, Batch, litMat, canvasTex, rng } from './common.js';
 import { VENUES } from './places.js';
 
 // zones in order: town, freeway, fields, narrow (village lanes), coast, hills, mountain
@@ -921,30 +921,60 @@ export function nextPlace(id, d, back) {
     n = list.find((q) => q.at > d + 150);
   return n ? { jp: n.name[0], en: n.name[1], left: n.at - d } : null;
 }
+const roadSigns = new Map();
 export function roadSign(green, rows) {
-  const cv = document.createElement('canvas');
-  cv.width = 512;
-  cv.height = 256;
-  const x = cv.getContext('2d'),
-    far = (m) => `${m < 950 ? Math.max(100, Math.round(m / 100) * 100) + ' m' : Math.round(m / 1000) + ' km'}`;
-  x.fillStyle = green ? '#0f5a2c' : '#14508a';
-  x.fillRect(0, 0, 512, 256);
-  x.strokeStyle = '#fff';
-  x.lineWidth = 6;
-  x.strokeRect(9, 9, 494, 238);
-  x.fillStyle = '#fff';
-  x.fillRect(16, 128, 480, 3);
-  rows.forEach(([jp, en, m], i) => {
-    const y = 16 + i * 120;
-    x.textBaseline = 'alphabetic';
-    x.textAlign = 'left';
-    x.font = '700 62px "Noto Sans JP", sans-serif';
-    x.fillText(jp, 30, y + 64, 300);
-    x.font = '600 30px "Noto Sans JP", sans-serif';
-    x.fillText(en, 30, y + 100, 320);
-    x.textAlign = 'right';
-    x.font = '700 50px "Noto Sans JP", sans-serif';
-    x.fillText(far(m), 484, y + 80);
+  const far = (m) => `${m < 950 ? Math.max(100, Math.round(m / 100) * 100) + ' m' : Math.round(m / 1000) + ' km'}`;
+  // painted once for each thing a sign can say: every painted picture is kept for repainting
+  const key = JSON.stringify([green, rows.map(([jp, en, m]) => [jp, en, far(m)])]);
+  if (roadSigns.has(key)) return roadSigns.get(key);
+  const sign = canvasTex(512, 256, (x, w, h, k = 1) => {
+    x.fillStyle = green ? '#0f5a2c' : '#14508a';
+    x.fillRect(0, 0, w, h);
+    if (k >= 2) {
+      const r = rng((green ? 19 : 43) + rows.length * 13);
+      // subtle retro-reflective prismatic sheeting grain
+      x.fillStyle = 'rgba(255,255,255,0.035)';
+      for (let py = 0; py < h; py += 6) {
+        for (let px = py % 12 ? 3 : 0; px < w; px += 6) x.fillRect(px, py, 2, 2);
+      }
+      // horizontal metal panel joint behind the divider
+      x.fillStyle = 'rgba(0,0,0,0.22)';
+      x.fillRect(0, 126, w, 2);
+      // faint rain streaks running down from the top lip
+      for (let i = 0; i < 18; i++) {
+        const sx = 12 + r() * (w - 24),
+          len = 24 + r() * 75;
+        const g = x.createLinearGradient(0, 0, 0, len);
+        g.addColorStop(0, `rgba(10,16,12,${0.12 + r() * 0.1})`);
+        g.addColorStop(1, 'rgba(10,16,12,0)');
+        x.fillStyle = g;
+        x.fillRect(sx, 0, 2 + r() * 3, len);
+      }
+    }
+    x.strokeStyle = '#fff';
+    x.lineWidth = 6;
+    x.strokeRect(9, 9, 494, 238);
+    x.fillStyle = '#fff';
+    x.fillRect(16, 128, 480, 3);
+    rows.forEach(([jp, en, m], i) => {
+      const y = 16 + i * 120;
+      x.textBaseline = 'alphabetic';
+      x.textAlign = 'left';
+      x.font = '700 62px "Noto Sans JP", sans-serif';
+      x.fillText(jp, 30, y + 64, 300);
+      x.font = '600 30px "Noto Sans JP", sans-serif';
+      x.fillText(en, 30, y + 100, 320);
+      x.textAlign = 'right';
+      x.font = '700 50px "Noto Sans JP", sans-serif';
+      x.fillText(far(m), 484, y + 80);
+    });
+    if (k >= 2) {
+      // recessed inner shadow along the painted white border
+      x.strokeStyle = 'rgba(0,0,0,0.22)';
+      x.lineWidth = 1.5;
+      x.strokeRect(12.5, 12.5, 487, 231);
+    }
   });
-  return new THREE.CanvasTexture(cv);
+  roadSigns.set(key, sign);
+  return sign;
 }
