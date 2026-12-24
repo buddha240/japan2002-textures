@@ -71,7 +71,7 @@ function build() {
         head +
         'uniform float uH; void main(){ vec3 s = position; vec3 p = s * B + vec3(uWind * 0.5 * uTime + sin(uTime * 0.9 + s.y * 40.0) * 0.5, -(0.9 + s.x * 0.8) * uTime, cos(uTime * 0.7 + s.x * 50.0) * 0.5); p = wrapd(p); vec3 l = uAmb + lampLight(p, vec3(0.0, 1.0, 0.0)) * 0.6; vec4 q = viewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * q; gl_PointSize = clamp((0.030 + s.z * 0.030) * uH * projectionMatrix[1][1] * 0.5 / max(-q.z, 0.3), 1.2, 9.0); vA = (fract(s.z * 7.0 + s.x) < uAmt && !under(p) ? 0.85 : 0.0) * smoothstep(0.5, 1.6, -q.z) * smoothstep(15.0, 9.0, -q.z); vC = l * 1.3 + 0.05; }',
       fragmentShader:
-        'varying float vA; varying vec3 vC; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; float a = vA * smoothstep(1.0, 0.5, d); if (a < 0.01) discard; gl_FragColor = vec4(vC, a); }',
+        'uniform float uFine; varying float vA; varying vec3 vC; void main(){ vec2 o = (gl_PointCoord - 0.5) * 2.0; float d = length(o); if (uFine > 0.5) d *= 1.0 + 0.18 * cos(atan(o.y, o.x) * 6.0); float a = vA * smoothstep(1.0, 0.45, d); if (a < 0.01) discard; gl_FragColor = vec4(vC, a); }',
     }),
   );
   // drops landing: little rings that open on the ground round the camera
@@ -89,7 +89,7 @@ function build() {
         head +
         'uniform float uH; void main(){ float t = uTime * (1.6 + position.y) + position.z * 9.0, turn = floor(t); float age = fract(t); vec2 c = fract(position.xz + vec2(turn * 0.381, turn * 0.719)); vec3 p = wrapd(vec3(c.x * B.x, 0.0, c.y * B.z)); p.y = 0.03; vec3 l = uAmb + lampLight(p, vec3(0.0, 1.0, 0.0)) * 0.7; vec4 q = viewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * q; gl_PointSize = clamp((0.03 + age * 0.12) * uH * projectionMatrix[1][1] * 0.5 / max(-q.z, 0.5), 1.0, 22.0); vA = (position.y < uAmt && cameraPosition.y < 5.0 && !under(p) ? (1.0 - age) * 0.5 : 0.0) * smoothstep(16.0, 6.0, -q.z); vC = l * 1.2 + 0.05; }',
       fragmentShader:
-        'varying float vA; varying vec3 vC; void main(){ vec2 o = (gl_PointCoord - 0.5) * 2.0; o.y *= 2.3; float d = length(o); float a = vA * smoothstep(1.0, 0.8, d) * smoothstep(0.45, 0.75, d); if (a < 0.01) discard; gl_FragColor = vec4(vC, a); }',
+        'uniform float uFine; varying float vA; varying vec3 vC; void main(){ vec2 o = (gl_PointCoord - 0.5) * 2.0; o.y *= 2.3; float d = length(o); float ring = smoothstep(1.0, 0.8, d) * smoothstep(0.45, 0.75, d); if (uFine > 0.5) ring = max(ring, 0.55 * smoothstep(0.52, 0.4, d) * smoothstep(0.18, 0.34, d)); float a = vA * ring; if (a < 0.01) discard; gl_FragColor = vec4(vC, a); }',
     }),
   );
   for (const m of [drops, flakes, splashes]) {

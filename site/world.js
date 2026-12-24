@@ -19,7 +19,7 @@ const skyMat = () =>
       return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.0), f.x), f.y); }
     void main(){ vec3 d = normalize(vD); float y = max(d.y, 0.0);
       vec3 c = mix(vec3(0.115, 0.058, 0.050), vec3(0.020, 0.017, 0.040), pow(clamp(y * 2.6, 0.0, 1.0), 0.55));
-      vec2 q = d.xz / (y + 0.16) * 1.3 + uTime * 0.004; float n = ns(q) * 0.55 + ns(q * 2.3) * 0.3 + ns(q * 5.1) * 0.15;
+      vec2 q = d.xz / (y + 0.16) * 1.3 + uTime * 0.004; float n = ns(q) * 0.55 + ns(q * 2.3) * 0.3 + ns(q * 5.1) * 0.15 + step(0.5, uFine) * (ns(q * 11.3 - uTime * 0.006) - 0.5) * 0.12;
       c += vec3(0.075, 0.036, 0.034) * smoothstep(0.42, 0.85, n) * exp(-y * 2.2);
       if (d.y < 0.0) c = vec3(0.010, 0.009, 0.015) + c * 0.22;
       gl_FragColor = vec4(c, 1.0); }`,

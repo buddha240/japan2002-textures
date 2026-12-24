@@ -43,7 +43,7 @@ export function haze(list) {
       side: THREE.DoubleSide,
       vertexShader:
         'attribute vec3 color, aU; varying vec3 vC, vU, vW; void main(){ vC = color; vU = aU; vW = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: `uniform float uTime; varying vec3 vC, vU, vW; void main(){ vec2 v = normalize(cameraPosition.xz - vW.xz); float e = abs(dot(normalize(vU.xz), v)); float k = e * e * pow(clamp(1.0 - vU.y, 0.0, 1.0), 1.6) * (0.85 + 0.15 * sin(vW.y * 1.3 + uTime * 0.25 + vU.x * 3.0)); gl_FragColor = vec4(vC * k, 1.0); }`,
+      fragmentShader: `uniform float uTime, uFine; varying vec3 vC, vU, vW; void main(){ vec2 v = normalize(cameraPosition.xz - vW.xz); float e = abs(dot(normalize(vU.xz), v)); float wisp = uFine > 0.5 ? (0.9 + 0.1 * sin(vW.y * 4.2 - uTime * 0.6 + vU.z * 5.0)) : 1.0; float k = e * e * pow(clamp(1.0 - vU.y, 0.0, 1.0), 1.6) * (0.85 + 0.15 * sin(vW.y * 1.3 + uTime * 0.25 + vU.x * 3.0)) * wisp; gl_FragColor = vec4(vC * k, 1.0); }`,
     }),
   );
   m.frustumCulled = false;
@@ -116,7 +116,7 @@ export function flags(at, draw) {
       vertexShader: `attribute vec3 aQ; varying vec2 vU; varying vec3 vW; uniform float uTime; void main(){ vU = uv; float w = uv.x * (0.10 + 0.05 * sin(uTime * 0.7 + aQ.z)); vec3 q = position + vec3(aQ.x, 0.0, aQ.y) * w * sin(uTime * 4.0 + uv.x * 5.0 + uv.y * 4.0 + aQ.z * 2.0); vec4 v = modelMatrix * vec4(q, 1.0); vW = v.xyz; gl_Position = projectionMatrix * viewMatrix * v; }`,
       fragmentShader:
         LAMPS +
-        `varying vec2 vU; varying vec3 vW; uniform sampler2D uT; void main(){ vec2 k = gl_FrontFacing ? vU : vU; vec3 a = pow(texture2D(uT, k).rgb, vec3(2.2)); vec3 V = normalize(cameraPosition - vW); gl_FragColor = vec4(fog(a * (uAmb * 1.5 + lampLight(vW, normalize(vec3(V.x, 0.4, V.z)))), distance(cameraPosition, vW), 0.004), 1.0); }`,
+        `varying vec2 vU; varying vec3 vW; uniform sampler2D uT; void main(){ vec2 k = gl_FrontFacing ? vU : vU; vec3 a = pow(texture2D(uT, k).rgb, vec3(2.2)); if (uFine > 0.5) { float fold = 0.92 + 0.12 * sin(vU.x * 16.0 + vU.y * 6.0 + uTime * 3.2); a *= fold; } vec3 V = normalize(cameraPosition - vW); gl_FragColor = vec4(fog(a * (uAmb * 1.5 + lampLight(vW, normalize(vec3(V.x, 0.4, V.z)))), distance(cameraPosition, vW), 0.004), 1.0); }`,
     }),
   );
   m.frustumCulled = false;

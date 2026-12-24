@@ -91,14 +91,25 @@ export const groundMat = () =>
       else if (k < 2.5) { float row = 0.5 + 0.5 * cos(u * 6.2832 / 0.42), g = ns(vec2(u * 4.0, s * 7.0)); float bank = smoothstep(0.985, 0.995, max(abs(fract(u / 31.0) * 2.0 - 1.0), abs(fract(s / 54.0) * 2.0 - 1.0)));
         float far = smoothstep(14.0, 38.0, d); c = mix(vec3(0.045, 0.105, 0.026), vec3(0.013, 0.026, 0.012), mix(1.0 - row * (0.55 + 0.45 * g), 0.35, far)); c = mix(c, vec3(0.08, 0.10, 0.04), bank); shine = (1.0 - mix(row, 0.6, far)) * 0.8 * (1.0 - bank); b = 1.0; }
       else if (k < 3.5) { vec2 q = fract(vec2(u, s) / 0.6); c = vec3(0.13, 0.125, 0.12) * (0.85 + 0.3 * ns(vW.xz * 4.0)) * (step(0.03, q.x) * step(0.03, q.y) * 0.3 + 0.7); shine = 0.35; }
-      else if (k < 4.5) { float t = uTime; vec2 q = vW.xz; float w = ns(q * 0.35 + t * vec2(0.4, 0.25)) + 0.5 * ns(q * 1.1 - t * vec2(0.5, 0.7)); n = normalize(vec3((w - 0.75) * 0.30, 1.0, (ns(q * 0.5 - t * 0.5) - 0.5) * 0.35)); c = vec3(0.008, 0.012, 0.016); shine = 1.6; b = 0.8;
-        float foam = smoothstep(0.0, 1.0, sin((u + 26.0) * 0.55 - t * 0.9 + ns(q * 0.2) * 5.0) - 0.35) * smoothstep(-60.0, -28.0, u); c += vec3(0.09, 0.10, 0.11) * foam * (0.5 + ns(q * 3.0)); }
+      else if (k < 4.5) { float t = uTime; vec2 q = vW.xz; float w = ns(q * 0.35 + t * vec2(0.4, 0.25)) + 0.5 * ns(q * 1.1 - t * vec2(0.5, 0.7));
+        vec2 rip = vec2((w - 0.75) * 0.30, (ns(q * 0.5 - t * 0.5) - 0.5) * 0.35);
+        if (uFine > 0.5) { float nearW = 1.0 - smoothstep(18.0, 140.0, d);
+          rip += vec2(ns(q * 2.9 + t * vec2(0.9, -0.6)) - 0.5, ns(q * 3.4 - t * vec2(0.7, 0.8)) - 0.5) * 0.16 * nearW;
+          if (uFine > 1.5) rip += vec2(ns(q * 7.5 - t * 1.3) - 0.5, ns(q * 8.1 + t * 1.1) - 0.5) * 0.09 * nearW; }
+        n = normalize(vec3(rip.x, 1.0, rip.y)); c = vec3(0.008, 0.012, 0.016); shine = 1.6; b = 0.8;
+        float foam = smoothstep(0.0, 1.0, sin((u + 26.0) * 0.55 - t * 0.9 + ns(q * 0.2) * 5.0) - 0.35) * smoothstep(-60.0, -28.0, u);
+        if (uFine > 0.5) foam *= 0.8 + 0.4 * ns(q * 6.5 - t * 0.4);
+        c += vec3(0.09, 0.10, 0.11) * foam * (0.5 + ns(q * 3.0)); }
       else if (k < 5.5) { c = vec3(0.105, 0.102, 0.098) * (0.7 + 0.6 * ns(vW.xz * 0.9)) * (0.88 + 0.24 * ns(vW.xz * 9.0)); vec2 q = abs(fract(vW.xz / 8.0) - 0.5); c *= 1.0 - 0.5 * smoothstep(0.492, 0.497, max(q.x, q.y)); shine = 0.7 * smoothstep(0.35, 0.75, ns(vW.xz * 0.16)) + 0.2; b = 3.0; }
       else if (k < 6.5 && k > 5.5) { c = vec3(0.105, 0.105, 0.108) * (0.80 + 0.35 * ns(vW.xz * 5.0)) * (0.80 + 0.35 * ns(vec2(u * 0.35, s * 0.03))); c *= 1.0 - 0.42 * smoothstep(0.45, 0.72, ns(vec2(u * 1.6, s * 0.045) + 7.0)); shine = 0.18; b = 4.0; }      // a track: patched, and black where everybody slides
       else if (k < 7.5 && k > 6.5) { float g = ns(vW.xz * 0.05) * 0.6 + ns(vW.xz * 1.7) * 0.4; float bare = smoothstep(0.52, 0.66, ns(vW.xz * 0.06 + 9.0)); c = mix(mix(vec3(0.045, 0.085, 0.022), vec3(0.13, 0.15, 0.045), g), vec3(0.17, 0.13, 0.085), bare * 0.75) * (0.85 + 0.3 * ns(vW.xz * 9.0)); }      // a hillside in summer
       else { c = vec3(0.085, 0.078, 0.066) * (0.6 + 0.8 * ns(vW.xz * 2.0)); }
       // grass grows in tufts and clumps, and a hillside seen from the road should show it
-      if (k > 0.5 && k < 1.5 || k > 6.5 && k < 7.5) c *= (0.62 + 0.76 * ns(vW.xz * 0.22 + 4.0)) * (1.0 + (ns(vW.xz * 3.0) - 0.5) * 0.45 * (1.0 - smoothstep(30.0, 140.0, d)));
+      if (k > 0.5 && k < 1.5 || k > 6.5 && k < 7.5) {
+        c *= (0.62 + 0.76 * ns(vW.xz * 0.22 + 4.0)) * (1.0 + (ns(vW.xz * 3.0) - 0.5) * 0.45 * (1.0 - smoothstep(30.0, 140.0, d)));
+        if (uFine > 0.5) { float ng = 1.0 - smoothstep(10.0, 55.0, d); c *= 1.0 + (ns(vW.xz * 19.0) - 0.5) * 0.36 * ng; }
+      }
+      if (uFine > 0.5 && k > 1.5 && k < 2.5) { float np = 1.0 - smoothstep(12.0, 50.0, d); shine += (ns(vW.xz * 12.0 + uTime * 0.2) - 0.5) * 0.22 * np; }
       if ((k < 3.5 || k > 4.5) && !under(vW)) { c *= 1.0 - 0.38 * uDamp; shine = mix(shine, 0.7 + 0.5 * ns(vW.xz * 0.5), uDamp * 0.9); b = mix(b, 1.4, uDamp); float drive = k < 0.5 || k > 5.5 && k < 6.5 || k > 4.5 && k < 5.5 ? 0.45 : 1.0; float sn = uSnow * smoothstep(0.25, 0.6, ns(vW.xz * 0.4) + 0.75 * drive); c = mix(c, vec3(0.60, 0.63, 0.68), sn * drive); shine *= 1.0 - sn * 0.7; }
       vec3 lit = vec3(0, 1, 0);
       if (uFine > 0.5 && (k < 0.5 || k > 4.5 && k < 6.5)) { float near = 1.0 - smoothstep(6.0, 36.0, d); vec2 q = vW.xz * 34.0; c *= 1.0 + ((ns(q) - 0.5) * 0.6 + (ns(vW.xz * 90.0) - 0.5) * 0.3) * near;
@@ -107,6 +118,11 @@ export const groundMat = () =>
           lit = normalize(lit + vec3(ns(vW.xz * 70.0) - 0.5, 0.0, ns(vW.zx * 70.0 + 4.0) - 0.5) * 0.35 * close); } }
       vec3 col = c * (uAmb + lampLight(vW, lit) * 1.25); vec3 r = reflect(v, n); r.y = abs(r.y); float f = 0.03 + 0.97 * pow(1.0 - clamp(dot(-v, n), 0.0, 1.0), 5.0);
       col += env(vW, r, b) * f * shine * 0.9;
+      if (uFine > 0.5 && k > 3.5 && k < 4.5) {
+        vec3 md = normalize(vec3(-0.55, 0.42, -0.72));
+        float mg = pow(max(dot(r, md), 0.0), uFine > 1.5 ? 240.0 : 120.0);
+        col += vec3(0.42, 0.48, 0.58) * mg * (0.85 + 0.3 * ns(vW.xz * 2.5 + uTime * 0.6));
+      }
       // wet: every lamp, neon sign and headlight hangs under itself in a long wavering stripe, strongest in the puddles
       if (uDamp > 0.02 && uRefl > 0.5 && uMode > 0.5 && !under(vW) && (k < 0.5 || k > 2.5 && k < 3.5 || k > 4.5 && k < 6.5)) {
         float pud = smoothstep(0.42, 0.72, ns(vW.xz * 0.23 + 3.1)); vec2 rz = normalize(r.xz + vec2(ns(vW.xz * 2.9 + uTime * 0.8) - 0.5, ns(vW.zx * 3.3 - uTime * 0.6) - 0.5) * 0.045); vec3 st = vec3(0.0);
@@ -275,7 +291,7 @@ export function skyDome() {
       if (uMode > 0.5 && dot(uSC, vec3(1.0)) < 0.05) c += vec3(0.085, 0.036, 0.008) * exp(-y * 7.0) * (0.75 + n * 0.5);
       // drifting cloud with the town's glow under it, stars in the gaps, and a moon with a face
       float open = 1.0 - clamp(uDamp * 1.6 + uSnow + max(uDens - 0.012, 0.0) * 60.0, 0.0, 1.0);
-      float cl = smoothstep(0.42, 0.82, ns(q * 0.7) * 0.55 + ns(q * 1.9 + 7.0) * 0.3 + ns(q * 5.0) * 0.15) * smoothstep(0.03, 0.22, y);
+      float clN = ns(q * 0.7) * 0.55 + ns(q * 1.9 + 7.0) * 0.3 + ns(q * 5.0) * 0.15 + step(0.5, uFine) * (ns(q * 11.5 - uTime * 0.01) - 0.5) * 0.12; float cl = smoothstep(0.42, 0.82, clN) * smoothstep(0.03, 0.22, y);
       c = mix(c, uFog * 1.35 + vec3(0.012, 0.011, 0.012) + vec3(0.09, 0.10, 0.13) * pow(m, 12.0), cl * 0.55);
       c += vec3(0.75, 0.8, 0.95) * stars(d) * (1.0 - cl) * smoothstep(0.08, 0.3, y) * open;
       vec3 md = normalize(vec3(-0.55, 0.42, -0.72)), sx = normalize(cross(md, vec3(0.0, 1.0, 0.0))), sy = cross(sx, md);

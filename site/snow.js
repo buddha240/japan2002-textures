@@ -9,7 +9,15 @@ export function banks(T, open) {
       'attribute float aH; uniform float uSnow; varying vec3 vW; varying float vK; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); float k = 0.75 + 0.25 * sin(w.x * 0.9) * sin(w.z * 1.3); w.y += aH * uSnow * k - 0.03; vW = w.xyz; vK = k; gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader:
       LAMPS +
-      'varying vec3 vW; varying float vK; void main(){ vec3 c = vec3(0.60, 0.63, 0.68) * (0.86 + 0.14 * vK) * (uAmb + lampLight(vW, vec3(0.0, 1.0, 0.0)) * 1.25); gl_FragColor = vec4(fog(c, length(cameraPosition - vW), 0.004), 1.0); }',
+      `varying vec3 vW; varying float vK;
+      float sh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      void main(){ float d = length(cameraPosition - vW); vec3 l = uAmb + lampLight(vW, vec3(0.0, 1.0, 0.0)) * 1.25;
+        vec3 c = vec3(0.60, 0.63, 0.68) * (0.86 + 0.14 * vK) * l;
+        if (uFine > 0.5) { float near = 1.0 - smoothstep(6.0, 28.0, d);
+          float drift = 0.94 + 0.12 * sin(vW.x * 7.5 + sin(vW.z * 3.1));
+          float glint = step(uFine > 1.5 ? 0.985 : 0.992, sh(floor(vW.xz * 26.0))) * near;
+          c = c * mix(1.0, drift, near) + vec3(0.75, 0.82, 0.92) * glint * (0.35 + length(l) * 0.6); }
+        gl_FragColor = vec4(fog(c, d, 0.004), 1.0); }`,
   });
   const pos = [],
     h = [],
