@@ -118,6 +118,10 @@ const GRIT = /* glsl */ `
         v *= 1.0 - 0.15 * seam * near;
         v *= 1.0 + (gh(floor(q / vec2(2.4, 1.2))) - 0.5) * 0.16 * mid;
         v *= 1.0 - 0.14 * smoothstep(0.55, 0.85, gn(vec2(q.x * 5.0, q.y * 0.45))) * mid;     // rain streaks
+        if (uFine > 0.5) {
+          float fineSeam = 1.0 - smoothstep(0.002, 0.009, fract(q.y / 0.6));
+          v *= 1.0 - 0.08 * fineSeam * near;
+        }
       }
       if (flat_ && hi < 0.4) {     // resurfaced patches and the odd crack in the tarmac
         v *= 1.0 - 0.16 * smoothstep(0.66, 0.69, gn(q * 0.23 + 7.0)) * mid;

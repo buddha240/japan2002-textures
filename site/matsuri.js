@@ -1,6 +1,6 @@
 // Drift matsuri: the same tracks, stalls and lanterns by the pit wall, and trains of cars sliding
 // nose to tail. Tag on the back, or lead and they copy your line. No scores, no damage
-import { THREE, Batch, litMat } from './common.js';
+import { THREE, Batch, litMat, canvasTex } from './common.js';
 import { VENUES, STEP } from './places.js';
 import { makeCar } from './cars.js';
 import { makePerson, extra } from './people.js';
@@ -160,18 +160,38 @@ export function trains(T, add, zero) {
   return F;
 }
 
+let cloth; // painted once: every painted picture is kept for repainting
 function banner() {
-  const cv = Object.assign(document.createElement('canvas'), { width: 512, height: 128 }),
-    c = cv.getContext('2d');
-  c.fillStyle = '#a4231b';
-  c.fillRect(0, 0, 512, 128);
-  c.fillStyle = '#fff6e0';
-  c.textAlign = 'center';
-  c.font = '900 66px sans-serif';
-  c.fillText('ドリフト祭り', 256, 72);
-  c.font = '700 30px sans-serif';
-  c.fillText('DRIFT MATSURI', 256, 114);
-  const t = new THREE.CanvasTexture(cv);
+  const t = (cloth ||= canvasTex(512, 128, (c, w, h, k = 1) => {
+    c.fillStyle = '#a4231b';
+    c.fillRect(0, 0, w, h);
+    if (k >= 2) {
+      c.fillStyle = 'rgba(255,248,230,0.06)';
+      for (let y = 0; y < h; y += 3) c.fillRect(0, y, w, 1);
+      c.fillStyle = 'rgba(0,0,0,0.08)';
+      for (let x = 0; x < w; x += 3) c.fillRect(x, 0, 1, h);
+      c.strokeStyle = 'rgba(255,246,224,0.38)';
+      c.lineWidth = 3;
+      c.strokeRect(5, 5, w - 10, h - 10);
+      c.fillStyle = '#d8d0c0';
+      for (const [gx, gy] of [
+        [14, 14],
+        [w - 14, 14],
+        [14, h - 14],
+        [w - 14, h - 14],
+      ]) {
+        c.beginPath();
+        c.arc(gx, gy, 4, 0, 7);
+        c.fill();
+      }
+    }
+    c.fillStyle = '#fff6e0';
+    c.textAlign = 'center';
+    c.font = '900 66px sans-serif';
+    c.fillText('ドリフト祭り', 256, 72);
+    c.font = '700 30px sans-serif';
+    c.fillText('DRIFT MATSURI', 256, 114);
+  }));
   t.colorSpace = THREE.SRGBColorSpace;
   return new THREE.Mesh(
     new THREE.PlaneGeometry(6, 1.5),

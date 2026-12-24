@@ -1,5 +1,5 @@
 // The driver's seat. One interior, fitted to whichever car you're in when you press C: right-hand drive, dash, gauges, stereo, your hands, a mirror that works.
-import { THREE, Batch, litMat } from './common.js';
+import { THREE, Batch, litMat, uni } from './common.js';
 import { paint, Shape } from './cars.js';
 import { drawDeck } from './deck.js';
 import { snackCockpit } from './snack.js';
@@ -307,6 +307,20 @@ function make() {
       x.strokeStyle = '#2b3a34';
       x.lineWidth = 3;
       x.stroke();
+      if (uni.uFine.value > 0.5) {
+        x.strokeStyle = 'rgba(210,235,225,0.28)';
+        x.lineWidth = 1.5;
+        x.beginPath();
+        x.arc(0, 0, 88, 0, 7);
+        x.stroke();
+        const gl = x.createLinearGradient(-70, -85, 30, 20);
+        gl.addColorStop(0, 'rgba(255,255,255,0.14)');
+        gl.addColorStop(0.5, 'rgba(255,255,255,0)');
+        x.fillStyle = gl;
+        x.beginPath();
+        x.arc(0, 0, 86, Math.PI * 1.05, Math.PI * 1.85);
+        x.fill();
+      }
       x.textAlign = 'center';
       x.textBaseline = 'middle';
       for (let v = 0; v <= max; v += sub) {
