@@ -71,7 +71,7 @@ export function buildBus(worldTex) {
   const m = b.mesh(litMat(off, 0.55));
   scene.add(m);
 
-  const boy = canvasTex(512, 512, (c, w, h) => {
+  const boy = canvasTex(512, 512, (c, w, h, k = 1) => {
     // a soft, tired shape: head, cap of hair, headphones, shoulders
     c.fillStyle = '#000';
     c.fillRect(0, 0, w, h);
@@ -93,6 +93,13 @@ export function buildBus(worldTex) {
     c.fillRect(170, 176, 24, 66);
     c.fillRect(318, 176, 24, 66);
     c.filter = 'blur(6px)';
+    if (k >= 2) {
+      c.strokeStyle = 'rgba(220,210,198,0.22)';
+      c.lineWidth = 3;
+      c.beginPath();
+      c.ellipse(256, 176, 86, 60, 0, Math.PI * 1.15, Math.PI * 1.85);
+      c.stroke();
+    }
     c.fillStyle = '#4b3b34';
     c.beginPath();
     c.ellipse(226, 240, 15, 7, 0, 0, 7);

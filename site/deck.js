@@ -1,5 +1,6 @@
 // A double-DIN head unit, the kind with a CD slot, a MiniDisc slot and far too many lights.
 import { DISCS, ORDER } from './discs.js';
+import { uni } from './common.js';
 export const SRC = {
   lofi: ['FM', '78.2', 'NIGHT FM'],
   euro: ['CD', 'TR 04', 'SUPER EURO MIX'],
@@ -24,6 +25,10 @@ export function drawDeck(c, w, h, src, t) {
   R(5, 5, 350, 190, 7, '#1d1d21');
   c.fillStyle = '#ffffff14';
   c.fillRect(8, 6, 344, 2);
+  if (uni.uFine.value > 0.5) {
+    c.fillStyle = 'rgba(255,255,255,0.025)';
+    for (let by = 10; by < 192; by += 4) c.fillRect(8, by, 344, 1);
+  }
   R(70, 14, 220, 7, 3, '#020203');
   if (src === 'euro' || src === 'own') R(120, 15, 120, 4, 2, '#8c96a8'); // the CD slot
   R(62, 28, 236, 88, 5, '#02080c');
@@ -75,6 +80,15 @@ export function drawDeck(c, w, h, src, t) {
     c.beginPath();
     c.arc(x, 72, 18, 0, 7);
     c.fill();
+    if (uni.uFine.value > 0.5) {
+      c.save();
+      c.strokeStyle = 'rgba(255,255,255,0.18)';
+      c.lineWidth = 1;
+      c.beginPath();
+      c.arc(x, 72, 17, Math.PI * 1.1, Math.PI * 1.85);
+      c.stroke();
+      c.restore();
+    }
     c.strokeStyle = '#e8e8ea';
     c.beginPath();
     c.moveTo(x, 58);
@@ -97,6 +111,12 @@ export function drawDeck(c, w, h, src, t) {
     c.fillStyle = lit;
     c.font = '700 10px sans-serif';
     c.fillText(s, x + 8, 136);
+  }
+  if (uni.uFine.value > 0.5) {
+    const gl = c.createLinearGradient(65, 31, 180, 113);
+    gl.addColorStop(0, 'rgba(255,255,255,0.10)');
+    gl.addColorStop(0.45, 'rgba(255,255,255,0)');
+    R(65, 31, 230, 82, 4, gl);
   }
   c.restore();
 }

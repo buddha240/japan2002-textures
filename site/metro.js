@@ -271,18 +271,41 @@ function build() {
   // upright neon on the walls that face a street
   const NEON = ['カラオケ', '居酒屋', '麻雀', 'らーめん', '写真', '酒場', 'ホテル', '珈琲'],
     HUE = ['#ff3b6a', '#ffb020', '#38e0ff', '#ff5030', '#7dff8a', '#c070ff', '#ff8ad0', '#ffe27a'],
-    atlas = canvasTex(1024, 512, (c) => {
+    atlas = canvasTex(1024, 512, (c, w, h, sc = 1) => {
       NEON.forEach((word, i) => {
+        const x0 = i * 128;
         c.fillStyle = '#0b0812';
-        c.fillRect(i * 128, 0, 128, 512);
+        c.fillRect(x0, 0, 128, 512);
+        if (sc >= 2) {
+          c.fillStyle = 'rgba(255,255,255,0.035)';
+          for (let sy = 14; sy < 498; sy += 8) c.fillRect(x0 + 12, sy, 104, 2);
+          c.shadowColor = HUE[i];
+          c.shadowBlur = 14;
+        }
         c.strokeStyle = c.fillStyle = HUE[i];
         c.lineWidth = 8;
-        c.strokeRect(i * 128 + 10, 10, 108, 492);
+        c.strokeRect(x0 + 10, 10, 108, 492);
         c.textAlign = 'center';
         c.textBaseline = 'middle';
         const step = Math.min(96, 460 / word.length);
         c.font = `900 ${step * 0.88}px "Noto Sans JP","Yu Gothic",sans-serif`;
-        [...word].forEach((ch, k) => c.fillText(ch, i * 128 + 64, 256 + (k - (word.length - 1) / 2) * step));
+        [...word].forEach((ch, idx) => c.fillText(ch, x0 + 64, 256 + (idx - (word.length - 1) / 2) * step));
+        if (sc >= 2) {
+          c.shadowBlur = 0;
+          c.shadowColor = 'transparent';
+          c.strokeStyle = 'rgba(20,22,28,0.9)';
+          c.lineWidth = 5;
+          c.strokeRect(x0 + 2.5, 2.5, 123, 507);
+          c.fillStyle = 'rgba(180,190,200,0.45)';
+          for (const [rx, ry] of [
+            [x0 + 6, 6],
+            [x0 + 118, 6],
+            [x0 + 6, 502],
+            [x0 + 118, 502],
+          ]) {
+            c.fillRect(rx, ry, 4, 4);
+          }
+        }
       });
     }),
     sp = [],

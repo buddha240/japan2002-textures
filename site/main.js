@@ -220,9 +220,9 @@ function resize() {
   uni.uH.value = H;
   hq.size(W, H);
   hq.ultra(gfx() === 3);
-  setSharp(gfx() === 3 ? 4 : gfx() === 1 ? 2 : 1);
   final.uniforms.uHQ.value = gfx() ? 1 : 0;
   uni.uFine.value = gfx() === 3 ? 2 : gfx() ? 1 : 0;
+  setSharp(gfx() === 3 ? 4 : gfx() === 1 ? 2 : 1);
   G.res.set(W, H);
   final.uniforms.uRes.value.set(W, H);
 }
